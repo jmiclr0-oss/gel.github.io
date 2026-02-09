@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For my baby💚</title>
+
+<style>
+:root{
+  --olive:#6b8e23;
+  --matcha:#9caf88;
+  --cream:#f6f7ef;
+}
+
+*{box-sizing:border-box;font-family:Poppins,system-ui,sans-serif;}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--olive),var(--matcha));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.container{
+  background:var(--cream);
+  width:90%;
+  max-width:420px;
+  padding:30px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 25px 45px rgba(0,0,0,.25);
+  animation:fade .6s ease;
+  z-index:2;
+}
+
+.hidden{display:none;}
+
+p{line-height:1.6;margin-bottom:22px;}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:14px 24px;
+  margin:8px;
+  background:#6b8e23;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+button:hover{transform:scale(1.07);}
+
+.soft{background:#e5ebd8;color:#4f6228;}
+
+textarea{
+  font-family:Poppins,system-ui,sans-serif;
+  resize:none;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:none;}
+}
+
+/* Floating decor */
+.float{
+  position:fixed;
+  bottom:-50px;
+  animation:up 12s linear infinite;
+  pointer-events:none;
+}
+@keyframes up{
+  to{transform:translateY(-120vh);opacity:0;}
+}
+
+.heart{font-size:2.2rem;cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<script>
+// floating hearts, flowers, matcha, etc
+["💚","🌿","🍵","🌸","💐"].forEach(e=>{
+  for(let i=0;i<5;i++){
+    const s=document.createElement("span");
+    s.className="float";
+    s.textContent=e;
+    s.style.left=Math.random()*100+"vw";
+    s.style.fontSize=18+Math.random()*20+"px";
+    s.style.animationDelay=Math.random()*8+"s";
+    document.body.appendChild(s);
+  }
+});
+</script>
+
+<!-- PAGE 1 -->
+<div class="container" id="p1">
+<p>
+Hi, my baby Gel 💚<br><br>
+I hope ma-enjoy mo po itong pinagkakaabalahan ko habang busy ka. Lovu! 🫶
+</p>
+<button onclick="go(2)">Start</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="container hidden" id="p2">
+<p>Baby, can I ask you something po?</p>
+<button onclick="go(3)">Oo naman</button>
+<button class="soft" onclick="maybeLater()">Pag-isipan ko</button>
+</div>
+
+<!-- PAGE 8 – MAYBE LATER MESSAGE -->
+<div class="container hidden" id="p8">
+<p>
+Sige ka, sad na po ako bub 🥺<br><br>
+</p>
+<button onclick="go(2)">Joke, ask me again 💚</button>
+<button class="soft" onclick="go(1)">Okay, not now</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="container hidden" id="p3">
+<p id="story"></p>
+<button onclick="next()">💚</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="container hidden" id="p4">
+<p style="font-size:1.1rem;">Gel, Can I be your Valentine?</p>
+<button id="yesBtn" onclick="yes()">YES 💚</button>
+<button id="noBtn" class="soft" onclick="no()">NO ❌</button>
+<p style="font-size:.85rem;opacity:.7;">tignan natin if makapag NO ka jan AHAHWHAHWAHAHAH</p>
+</div>
+
+<!-- PAGE 5 -->
+<div class="container hidden" id="p5">
+<p>
+AWWWW BABY Thank you for saying yes po 💚<br><br>
+I really appreciate u po kahit alam kong busy ka, busy tayo pareho. Ik yung effort natin pareho to be there for each other, sapat at sobrang okay na ako dun.<br><br>
+I love you, my baby.
+</p>
+<button onclick="go(6)">Next 💚</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="container hidden" id="p6">
+<p>Tap the hearts 💚</p>
+<div>
+<span class="heart" onclick="tap()">💚</span>
+<span class="heart" onclick="tap()">💚</span>
+<span class="heart" onclick="tap()">💚</span>
+</div>
+<p id="game"></p>
+</div>
+
+<!-- PAGE 7 – FINAL MESSAGE + REPLY -->
+<div class="container hidden" id="p7">
+<p>
+I want you to know something 🌿<br><br>
+May ibibigay ako sayo sa Wednesday. Js tell me kung how ko yun ipalalamove or if you want na ako mismo mag abot, kung saan ikaw comfy.<br>
+I love you, my baby!<br><br>
+Pwede mo rin po sagutin dito kung gusto mo 💌
+</p>
+
+<textarea id="replyBox" rows="4" placeholder="Type your reply here..." style="width:100%;padding:10px;border-radius:12px;border:1px solid #6b8e23;font-family:Poppins;margin-bottom:12px;"></textarea>
+<button id="sendReplyBtn" onclick="sendReply()">Send 💚</button>
+
+<p id="replyConfirmation" style="opacity:.8;margin-top:10px;"></p>
+</div>
+
+<script>
+let i=0,taps=0,ys=1,ns=1;
+const lines=[
+"I don’t know if tama ba na ganito ko siya itanong or dapat ko ba itanong? but one thing is certain, nothing will ever stop me po from doing exactly what i need to do for you. Bub, you deserve better, and i want to be better, not js for me but also for u, so that i can truly be the person u deserve.",
+"Bub, we’re both busy and wala pa tayong solid plans.",
+"But I still want to celebrate Valentine’s with you. Even if hindi tayo magkasama physically — ikaw pa rin ang gusto ko.",
+"Ikaw lang."
+];
+
+// Your deployed Apps Script URL
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwk6BjOywj8IZg_1RODyb_ND4SpYeGxWfigwSYiwr5u2sugDUpjfHak5w4DpgO9k4iPDg/exec";
+
+function go(n){
+  document.querySelectorAll(".container").forEach(c=>c.classList.add("hidden"));
+  document.getElementById("p"+n).classList.remove("hidden");
+}
+
+function next(){
+  story.textContent=lines[i++];
+  if(i===lines.length)setTimeout(()=>go(4),700);
+}
+
+function no(){
+  ys+=.2;ns-=.1;
+  yesBtn.style.transform=`scale(${ys})`;
+  noBtn.style.transform=`scale(${Math.max(ns,.5)})`;
+}
+
+// YES button with notification
+function yes(){
+  go(5); // show thank-you page
+  fetch(WEBHOOK_URL + "?status=YES")
+    .then(response => response.text())
+    .then(data => console.log(data))
+    .catch(err => console.error(err));
+}
+
+// “Maybe later” button with notification
+function maybeLater(){
+  go(8);
+  fetch(WEBHOOK_URL + "?status=MaybeLater")
+    .then(response => response.text())
+    .then(data => console.log(data))
+    .catch(err => console.error(err));
+}
+
+// Mini heart game
+function tap(){
+  taps++;
+  if(taps>=5){
+    game.textContent="HAHHAHAAH sorry may pahabol po";
+    setTimeout(()=>go(7),1200);
+  }
+}
+
+// Send reply from last page
+function sendReply(){
+  const reply = document.getElementById("replyBox").value.trim();
+  if(reply===""){
+    alert("Please type a reply 💚");
+    return;
+  }
+  fetch(WEBHOOK_URL + "?status=Reply&message=" + encodeURIComponent(reply))
+    .then(response => response.text())
+    .then(data=>{
+      document.getElementById("replyConfirmation").textContent="Thank you for your reply 💌";
+      document.getElementById("sendReplyBtn").disabled = true;
+      document.getElementById("replyBox").disabled = true;
+    })
+    .catch(err=>console.error(err));
+}
+</script>
+
+</body>
+</html>
